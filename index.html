@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="saw-zigzag" d="M 0,0 H 1200 V 20 Q 1197,32 1188,32 Q 1179,32 1176,20 Q 1173,8 1164,8 Q 1155,8 1152,20 Q 1149,32 1140,32 Q 1131,32 1128,20 Q 1125,8 1116,8 Q 1107,8 1104,20 Q 1101,32 1092,32 Q 1083,32 1080,20 Q 1077,8 1068,8 Q 1059,8 1056,20 Q 1053,32 1044,32 Q 1035,32 1032,20 Q 1029,8 1020,8 Q 1011,8 1008,20 Q 1005,32 996,32 Q 987,32 984,20 Q 981,8 972,8 Q 963,8 960,20 Q 957,32 948,32 Q 939,32 936,20 Q 933,8 924,8 Q 915,8 912,20 Q 909,32 900,32 Q 891,32 888,20 Q 885,8 876,8 Q 867,8 864,20 Q 861,32 852,32 Q 843,32 840,20 Q 837,8 828,8 Q 819,8 816,20 Q 813,32 804,32 Q 795,32 792,20 Q 789,8 780,8 Q 771,8 768,20 Q 765,32 756,32 Q 747,32 744,20 Q 741,8 732,8 Q 723,8 720,20 Q 717,32 708,32 Q 699,32 696,20 Q 693,8 684,8 Q 675,8 672,20 Q 669,32 660,32 Q 651,32 648,20 Q 645,8 636,8 Q 627,8 624,20 Q 621,32 612,32 Q 603,32 600,20 Q 597,8 588,8 Q 579,8 576,20 Q 573,32 564,32 Q 555,32 552,20 Q 549,8 540,8 Q 531,8 528,20 Q 525,32 516,32 Q 507,32 504,20 Q 501,8 492,8 Q 483,8 480,20 Q 477,32 468,32 Q 459,32 456,20 Q 453,8 444,8 Q 435,8 432,20 Q 429,32 420,32 Q 411,32 408,20 Q 405,8 396,8 Q 387,8 384,20 Q 381,32 372,32 Q 363,32 360,20 Q 357,8 348,8 Q 339,8 336,20 Q 333,32 324,32 Q 315,32 312,20 Q 309,8 300,8 Q 291,8 288,20 Q 285,32 276,32 Q 267,32 264,20 Q 261,8 252,8 Q 243,8 240,20 Q 237,32 228,32 Q 219,32 216,20 Q 213,8 204,8 Q 195,8 192,20 Q 189,32 180,32 Q 171,32 168,20 Q 165,8 156,8 Q 147,8 144,20 Q 141,32 132,32 Q 123,32 120,20 Q 117,8 108,8 Q 99,8 96,20 Q 93,32 84,32 Q 75,32 72,20 Q 69,8 60,8 Q 51,8 48,20 Q 45,32 36,32 Q 27,32 24,20 Q 21,8 12,8 Q 3,8 0,20 Z"/>
+    </defs>
+  </svg>
   <a class="skip-link" href="#content">Przejdź do treści</a>
 
   <header class="site-header">
@@ -66,19 +71,27 @@
               <polygon points="30,20 180,40 170,180 10,160" />
             </svg>
             <!-- Obrazek na wierzchu -->
-            <img class="hero-photo" src="assets/hero_natka.png" alt="Natalia - behawiorystka kotów" width="300" height="533">
+            <img class="hero-photo" src="assets/hero_natka.png" alt="Natalia - behawiorystka kotów" width="300" height="450">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- O MNIE -->
+    <div class="divider divider--hero" role="presentation">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <rect class="saw__b" width="1200" height="40"/>
+        <use class="saw__a" href="#saw-zigzag"/>
+      </svg>
+    </div>
+
+<!-- O MNIE -->
     <section class="section section--light" id="o-mnie">
       <div class="wrap">
         <div class="section-head center">
           <p class="kicker">O mnie</p>
-          <h2>Spokojna relacja zamiast frustracji</h2>
-          <p class="section-sub">Pomagam odnaleźć harmonię tam, gdzie kocie zachowanie staje się wyzwaniem.</p>
+          <h2>Patrzę na świat oczami kota</h2>
+          <p class="section-sub">Zamiast oceniać kocie zachowanie ludzką miarą, szukam jego prawdziwych przyczyn.</p>
+
         </div>
 
         <div class="about-grid">
@@ -101,54 +114,9 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- KOCIE MUZY -->
-    <section class="section" id="kocie-muzy">
-      <div class="wrap">
-        <div class="section-head center">
-          <p class="kicker">Inspiracja</p>
-          <h2>Poznajcie Lilo i Pixie &ndash; serce KOTKIDWA</h2>
-          <p class="section-sub">Moje kocie nauczycielki, dzięki którym powstało to miejsce.</p>
-        </div>
-
-        <div class="cards cards--cats">
-          <article class="cat-card">
-            <div class="cat-card__media">
-              <img src="assets/lilo.png" alt="Lilo — szylkretowa kotka senior, Wojowniczka" width="600" height="600" loading="lazy">
-              <span class="cat-card__tag">Wojowniczka &bull; 20 lat</span>
-            </div>
-            <div class="cat-card__body">
-              <h3>Lilo</h3>
-              <p>Prawdziwa legenda i chodzący dowód na to, że wola życia potrafi zdziałać cuda. Przeżyła sześć lat z diagnozą cukrzycy, przeszła trudne operacje w zaawansowanym wieku i jest dumą naszej pani weterynarz.</p>
-              <p class="cat-card__quote">Codzienna lekcja kociej odporności, godności i niezwykłej siły charakteru.</p>
-            </div>
-          </article>
-
-          <article class="cat-card">
-            <div class="cat-card__media">
-              <img src="assets/pixie.png" alt="Pixie — bura kotka, Lecząca Przytulaska" width="600" height="600" loading="lazy">
-              <span class="cat-card__tag">Lecząca Przytulaska &bull; 15 lat</span>
-            </div>
-            <div class="cat-card__body">
-              <h3>Pixie</h3>
-              <p>Nasze słoneczko, mistrzyni mruczenia i rozdawania buziaków. Mimo przewlekłego kataru i alergii pokarmowych nie traci pogody ducha. Mówimy na nią &bdquo;siostra Pixie&rdquo;, bo wyczuwa każdy gorszy dzień domowników.</p>
-              <p class="cat-card__quote">Przychodzi, kładzie się obok i w cudowny sposób koi samą swoją obecnością.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FILOZOFIA / MISJA -->
-    <section class="section section--alt" id="filozofia">
-      <div class="wrap">
-        <div class="section-head center">
+        <!-- <div class="section-head center">
           <p class="kicker">Filozofia pracy</p>
-          <h2>Patrzę na świat oczami kota</h2>
-          <p class="section-sub">Zamiast oceniać kocie zachowanie ludzką miarą, szukam jego prawdziwych przyczyn.</p>
-        </div>
+        </div> -->
 
         <div class="split-cards">
           <div class="split-card">
@@ -167,18 +135,73 @@
             <h3>Kocia perspektywa</h3>
             <p>Moje przygotowanie z zakresu antropologii kulturowej nauczyło mnie kluczowej zasady: aby kogoś zrozumieć, trzeba porzucić własne założenia i wejść w jego świat.</p>
             <p>Koty nie bywają &bdquo;złośliwe&rdquo; ani &bdquo;wredne&rdquo; &ndash; komunikują się najlepiej, jak potrafią. Moim zadaniem jest przetłumaczyć ten język na praktyczne wskazówki dla Waszego domu.</p>
+            <p>Żeby zrozumieć drugiego człowieka &ndash; lub kota &ndash; trzeba porzucić własne założenia i spróbować spojrzeć na świat z jego perspektywy.</p>
           </div>
         </div>
 
-        <blockquote class="pullquote">
-          <p>&bdquo;Żeby zrozumieć drugiego człowieka &ndash; lub kota &ndash; trzeba porzucić własne założenia i spróbować spojrzeć na świat z jego perspektywy.&rdquo;</p>
+        <!-- <blockquote class="pullquote">
           <cite>&ndash; Natalia, behawiorystka KOTKIDWA</cite>
-        </blockquote>
+        </blockquote> -->
       </div>
     </section>
 
+    <div class="divider divider--omnie" role="presentation">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <rect class="saw__b" width="1200" height="40"/>
+        <use class="saw__a" href="#saw-zigzag"/>
+      </svg>
+    </div>
+
+    <!-- KOCIE MUZY -->
+    <section class="section" id="kocie-muzy">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker">Inspiracja</p>
+          <h2>Poznajcie Lilo i Pixie &ndash; serce KOTKIDWA</h2>
+          <p class="section-sub">Moje kocie nauczycielki, dzięki którym powstało to miejsce.</p>
+        </div>
+
+        <div class="cats">
+          <div class="cat">
+            <div class="cat-cutout">
+              <svg class="cat-cutout__shape cat-cutout__shape--triangle" viewBox="0 0 200 200" aria-hidden="true">
+                <polygon points="120,15 185,175 15,175"/>
+              </svg>
+              <img class="cat-cutout__img" src="assets/lilo.png" alt="Lilo — szylkretowa kotka senior, Wojowniczka" width="600" height="600" loading="lazy">
+            </div>
+            <div class="cat-tile">
+              <p class="cat-tile__badge">Wojowniczka &bull; 20 lat</p>
+              <h3>Lilo</h3>
+              <p>Prawdziwa legenda i chodzący dowód na to, że wola życia potrafi zdziałać cuda. Przeżyła sześć lat z cukrzycą i trudne operacje w zaawansowanym wieku &ndash; z godnością i niezwykłą siłą charakteru.</p>
+            </div>
+          </div>
+
+          <div class="cat">
+            <div class="cat-cutout">
+              <svg class="cat-cutout__shape cat-cutout__shape--pentagon" viewBox="0 0 200 200" aria-hidden="true">
+                <polygon points="100,12 184,73 152,171 48,171 16,73"/>
+              </svg>
+              <img class="cat-cutout__img" src="assets/pixie.png" alt="Pixie — bura kotka, Lecząca Przytulaska" width="600" height="600" loading="lazy">
+            </div>
+            <div class="cat-tile">
+              <p class="cat-tile__badge">Lecząca Przytulaska &bull; 15 lat</p>
+              <h3>Pixie</h3>
+              <p>Nasze słoneczko, mistrzyni mruczenia i rozdawania buziaków. Mimo przewlekłego kataru i alergii pokarmowych nie traci pogody ducha &ndash; wyczuwa każdy gorszy dzień domowników i koi samą swoją obecnością.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider divider--kocie" role="presentation">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <rect class="saw__b" width="1200" height="40"/>
+        <use class="saw__a" href="#saw-zigzag"/>
+      </svg>
+    </div>
+
     <!-- USŁUGI -->
-    <section class="section" id="uslugi">
+    <section class="section section--light" id="uslugi">
       <div class="wrap">
         <div class="section-head center">
           <p class="kicker">W czym pomagam?</p>
@@ -252,6 +275,13 @@
         </div>
       </div>
     </section>
+
+    <div class="divider divider--uslugi" role="presentation">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <rect class="saw__b" width="1200" height="40"/>
+        <use class="saw__a" href="#saw-zigzag"/>
+      </svg>
+    </div>
 
     <!-- CENNIK -->
     <section class="section section--alt" id="cennik">
@@ -329,6 +359,13 @@
         </div>
       </div>
     </section>
+
+    <div class="divider divider--cennik" role="presentation">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <rect class="saw__b" width="1200" height="40"/>
+        <use class="saw__a" href="#saw-zigzag"/>
+      </svg>
+    </div>
 
     <!-- KONTAKT -->
     <section class="section" id="kontakt">

@@ -3,7 +3,7 @@
   --blue-primary: #2469dc;
   --blue-secondary: #0069e0;
   --pink: #ffa9cf;
-  --pink-light: #ffc4e7; 
+  --pink-light: #ffc4e7;
   --background: #ffeff3;
   --background-alt: #e6d7db;
   --surface: #ffffff;
@@ -295,13 +295,12 @@ p:last-child {
 }
 
 /* Sekcje */
-/* Fakt — sekcje kryją stały kolor bazowy, gradienty nadpisują obrazem wg ID.
-   Przepływ: dół sekcji N = góra sekcji N+1. */
+/* Sekcje kryją stały kolor bazowy lub gradient (hero, kontakt) —
+   płynne przejście zapewniają dividery-szlaczki między sekcjami. */
 .section {
   padding-top: clamp(3.5rem, 6vw, 5rem);
   padding-bottom: clamp(3.5rem, 6vw, 5rem);
   scroll-margin-top: 4.5rem;
-  border-bottom: 1px solid rgba(44, 34, 46, 0.06);
 }
 
 .section--light {
@@ -317,14 +316,34 @@ p:last-child {
   background-image: linear-gradient(180deg, var(--blue-primary) 0%, var(--pink) 100%);
 }
 
+/* DIVIDERS (szlaczki) — ząbki przeplatane: góra = sekcja wyżej, dół = sekcja niżej */
+.divider {
+  display: block;
+  height: clamp(2rem, 4vw, 3.25rem);
+  line-height: 0;
+}
+
+.divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.divider--hero    { --c-a: var(--background); --c-b: #ffffff; }
+.divider--omnie   { --c-a: #ffffff; --c-b: #ffeff3; }
+.divider--kocie   { --c-a: #ffeff3; --c-b: #ffffff; }
+.divider--uslugi  { --c-a: #ffffff; --c-b: #e6d7db; }
+.divider--cennik  { --c-a: #e6d7db; --c-b: #2469dc; }
+
+.saw__a { fill: var(--c-a); }
+.saw__b { fill: var(--c-b); }
 
 /* HERO */
 .hero {
   padding-top: clamp(3.5rem, 7vw, 5.5rem);
   padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
   background-color: var(--background);
-  background-image: linear-gradient(180deg, var(--background) 0%, var(--pink-light) 100%);
-  border-bottom: 1px solid rgba(44, 34, 46, 0.06);
+  background-image: linear-gradient(180deg, var(--pink-light) 20%, var(--background) 100%);
 }
 
 .hero-inner {
@@ -375,16 +394,65 @@ p:last-child {
   justify-content: center;
 }
 
-/* .hero-photo {
+/* Kształty w tle zdjęcia hero */
+.rounded-triangle {
+  width: 200px;
+  height: 200px;
+}
+
+.rounded-triangle polygon {
+  fill: var(--blue-primary);
+  stroke: var(--blue-primary);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.rounded-square {
+  width: 200px;
+  height: 200px;
+}
+
+.rounded-square polygon {
+  fill: var(--teal-dark);
+  stroke: var(--teal-dark);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.hero-shapes {
+  position: relative;
   width: 100%;
-  max-width: 440px;
-  aspect-ratio: 1 / 1;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-shapes .rounded-triangle {
+  position: absolute;
+  width: 330px;
+  height: 200px;
+  bottom: -16px;
+  left: 10px;
+  z-index: 0;
+}
+
+.hero-shapes .rounded-square {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: 0;
+  right: 50px;
+  z-index: 0;
+}
+
+.hero-shapes .hero-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 300px;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  border: 4px solid #ffffff;
-  background-color: #ffffff;
-} */
+}
 
 /* O MNIE */
 .about-grid {
@@ -411,9 +479,6 @@ p:last-child {
 
 .fact {
   display: block;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem 1.5rem;
-  align-items: start;
   text-align: left;
 }
 
@@ -443,82 +508,90 @@ p:last-child {
   margin-bottom: 0.15rem;
 }
 
-/* KOCIE MUZY (Karty ze zdjęciami) */
-.cards--cats {
+/* KOCIE MUZY (wycięcia na stronie + kafelek) */
+.cats {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem 2rem;
 }
 
-.cat-card {
-  background-color: var(--surface);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  border: 1px solid rgba(44, 34, 46, 0.08);
+.cat {
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  align-items: center;
 }
 
-.cat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.cat-card__media {
+.cat-cutout {
   position: relative;
-  padding: 1.25rem;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--background);
 }
 
-.cat-card__media img {
-  width: 100%;
+.cat-cutout__shape {
+  position: absolute;
+  z-index: 0;
+  width: 78%;
   height: auto;
+}
+
+.cat-cutout__shape polygon {
+  stroke-linejoin: round;
+  stroke-width: 16;
+}
+
+.cat-cutout__shape--triangle polygon {
+  fill: var(--teal);
+  stroke: var(--teal);
+}
+
+.cat-cutout__shape--pentagon polygon {
+  fill: var(--blue-primary);
+  stroke: var(--blue-primary);
+}
+
+.cat-cutout__img {
   position: relative;
   z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 26px rgba(21, 16, 23, 0.2));
 }
 
-.cat-card__tag {
-  position: absolute;
-  bottom: 0.85rem;
-  left: 0.85rem;
-  background-color: rgba(21, 16, 23, 0.85);
-  color: #ffffff;
+.cat-tile {
+  background-color: var(--surface);
+  border: 1px solid rgba(44, 34, 46, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem 1.75rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.cat-tile__badge {
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(4px);
+  letter-spacing: 0.08em;
+  color: var(--teal-dark);
+  margin-bottom: 0.35rem;
 }
 
-.cat-card__body {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.cat-tile h3 {
+  margin-bottom: 0.4rem;
 }
 
-.cat-card__body h3 {
-  margin-bottom: 0.5rem;
-}
-
-.cat-card__quote {
-  margin-top: auto;
-  padding-top: 1rem;
-  font-style: italic;
-  color: var(--blue-secondary);
-  font-weight: 500;
+.cat-tile p:last-child {
   font-size: var(--fs-sm);
-  border-top: 1px solid rgba(44, 34, 46, 0.08);
+  color: rgba(44, 34, 46, 0.85);
+  line-height: 1.55;
+  margin-bottom: 0;
 }
 
-/* FILOZOFIA / MISJA */
+/* FILOZOFIA (legenda — numerowane karty 01/02 w sekcji O MNIE) */
 .split-cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -549,30 +622,6 @@ p:last-child {
   color: var(--teal-dark);
   font-weight: 800;
   font-size: var(--fs-base);
-}
-
-.pullquote {
-  margin: 0;
-  padding: 1.75rem 2rem;
-  background-color: var(--surface);
-  border-left: 4px solid var(--blue-primary);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  box-shadow: var(--shadow-sm);
-}
-
-.pullquote p {
-  font-size: var(--fs-lg);
-  font-style: italic;
-  color: var(--darker);
-  line-height: 1.6;
-  margin-bottom: 0.5rem;
-}
-
-.pullquote cite {
-  font-size: var(--fs-sm);
-  color: rgba(44, 34, 46, 0.7);
-  font-style: normal;
-  font-weight: 600;
 }
 
 /* USŁUGI */
@@ -943,7 +992,7 @@ p:last-child {
 
 /* MEDIA QUERIES (Tablet & Desktop) */
 @media (min-width: 640px) {
-  .cards--cats {
+  .cats {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1008,63 +1057,4 @@ p:last-child {
     transition: none !important;
     animation: none !important;
   }
-}
-
-.rounded-triangle {
-  width: 200px;
-  height: 200px;
-}
-
-.rounded-triangle polygon {
-  fill: var(--blue-primary); /* Kolor wypełnienia */
-  stroke: var(--blue-primary); /* Kolor obramowania (taki sam jak fill) */
-  stroke-width: 10; /* Promień zaokrąglenia - im większa wartość, tym bardziej zaokrąglone */
-  stroke-linejoin: round; /* Zaokrąglenie narożników */
-}
-
-.rounded-square {
-  width: 200px;
-  height: 200px;
-}
-
-.rounded-square polygon {
-  fill: var(--teal-dark); /* Kolor wypełnienia */
-  stroke: var(--teal-dark); /* Kolor obramowania (taki sam jak fill) */
-  stroke-width: 10; /* Promień zaokrąglenia - im większa wartość, tym bardziej zaokrąglone */
-  stroke-linejoin: round; /* Zaokrąglenie narożników */
-}
-
-.hero-shapes {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-shapes .rounded-triangle {
-  position: absolute;
-  width: 300px;
-  height: 200px;
-  bottom: 26px;
-  left: 20px;
-  z-index: 0;
-}
-
-.hero-shapes .rounded-square {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  top: -10px;
-  right: -20px;
-  z-index: 0;
-}
-
-.hero-shapes .hero-photo {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 300px;
-  object-fit: cover;
 }
