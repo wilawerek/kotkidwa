@@ -458,7 +458,7 @@ p:last-child {
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -467,52 +467,119 @@ p:last-child {
   line-height: 1.7;
 }
 
-.facts-card {
-  background-color: var(--background-alt);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
+.about-text--narrow {
+  max-width: var(--narrow);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wycięcie zdjęcia z figurami w tle (motyw z hero i kotów) */
+.about-cutout {
+  position: relative;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-cutout__shape {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+}
+
+.about-cutout__shape polygon {
+  stroke-linejoin: round;
+  stroke-width: 12;
+}
+
+.about-cutout__shape--triangle {
+  width: 76%;
+  left: -8%;
+  bottom: -5%;
+}
+
+.about-cutout__shape--triangle polygon {
+  fill: var(--blue-primary);
+  stroke: var(--blue-primary);
+}
+
+.about-cutout__shape--square {
+  width: 62%;
+  top: -8%;
+  right: -6%;
+}
+
+.about-cutout__shape--square polygon {
+  fill: var(--teal-dark);
+  stroke: var(--teal-dark);
+}
+
+.about-cutout__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 26px rgba(21, 16, 23, 0.2));
+}
+
+/* Pasek faktów — kolorowa "plakietka" przełamująca monochrom */
+.facts-strip {
+  list-style: none;
+  margin: 3.5rem 0 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.facts-strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background-color: var(--surface);
   border: 1px solid rgba(44, 34, 46, 0.08);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.15rem 1.35rem;
 }
 
-.fact {
-  display: block;
-  text-align: left;
-}
-
-.fact + .fact {
-  border-top: 1px solid rgba(44, 34, 46, 0.1);
-  padding-top: 1.5rem;
-}
-
-.fact-num {
-  font-size: 1.5rem;
+.facts-strip strong {
+  font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--blue-primary);
-  line-height: 1.1;
-  padding-top: 0.2em;
+  color: var(--teal-dark);
+  line-height: 1.15;
 }
 
-.fact-desc {
+.facts-strip span {
   font-size: var(--fs-sm);
-  color: rgba(44, 34, 46, 0.85);
+  color: rgba(44, 34, 46, 0.8);
   line-height: 1.4;
 }
 
-.fact-desc strong {
-  display: block;
-  font-size: var(--fs-base);
-  color: var(--darker);
-  margin-bottom: 0.15rem;
+/* Filozofia / podejście */
+.philosophy {
+  margin-top: 4rem;
+}
+
+.pullquote {
+  max-width: var(--narrow);
+  margin: 3rem auto 0;
+  background-color: var(--teal-light);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  padding: 1.4rem 1.75rem;
+  font-size: var(--fs-lg);
+  font-style: italic;
+  color: var(--teal-dark);
+  text-align: left;
 }
 
 /* KOCIE MUZY (wycięcia na stronie + kafelek) */
 .cats {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem 2rem;
+  gap: 2rem;
 }
 
 .cat {
@@ -524,7 +591,7 @@ p:last-child {
 .cat-cutout {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -563,21 +630,29 @@ p:last-child {
 .cat-tile {
   background-color: var(--surface);
   border: 1px solid rgba(44, 34, 46, 0.08);
+  border-top-width: 4px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: 1.5rem 1.75rem;
   width: 100%;
-  max-width: 400px;
+  max-width: 410px;
   text-align: center;
 }
 
-.cat-tile__badge {
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.cat-tile--lilo {
+  border-top-color: var(--teal);
+}
+
+.cat-tile--lilo h3 {
   color: var(--teal-dark);
-  margin-bottom: 0.35rem;
+}
+
+.cat-tile--pixie {
+  border-top-color: var(--blue-primary);
+}
+
+.cat-tile--pixie h3 {
+  color: var(--blue-primary);
 }
 
 .cat-tile h3 {
@@ -591,40 +666,14 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* FILOZOFIA (legenda — numerowane karty 01/02 w sekcji O MNIE) */
-.split-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.split-card {
-  background-color: var(--surface);
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(44, 34, 46, 0.08);
-}
-
-.split-card__icon {
-  margin-bottom: 1rem;
-}
-
-.icon-bubble {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-full);
-  background-color: var(--teal-light);
-  color: var(--teal-dark);
-  font-weight: 800;
-  font-size: var(--fs-base);
-}
-
 /* USŁUGI */
+p.services-intro {
+  max-width: var(--narrow);
+  margin: 0 auto 2.75rem;
+  text-align: center;
+  color: rgba(44, 34, 46, 0.85);
+}
+
 .cards--services {
   display: grid;
   grid-template-columns: 1fr;
@@ -633,22 +682,56 @@ p:last-child {
 }
 
 .service-card {
-  background-color: var(--surface);
-  border-radius: var(--radius-md);
   padding: 2rem;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(44, 34, 46, 0.08);
   display: flex;
   flex-direction: column;
 }
 
-.service-card__badge {
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--teal-dark);
-  margin-bottom: 0.5rem;
+/* SYSTEM KART — wspólne akcenty (belka u góry + opcjonalny miękki gradient)
+   2 warianty wg tła sekcji:
+   - karta na białym tle  -> dodajemy .card-accent--soft (gradient)
+   - karta na kolorowym tle -> tylko belka (bez gradientu) */
+.card-accent {
+  --card-accent: rgba(44, 34, 46, 0.08);
+  --card-accent-head: inherit;
+  --card-accent-soft: transparent;
+  border: 1px solid rgba(44, 34, 46, 0.08);
+  border-top: 4px solid var(--card-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+}
+
+.card-accent--soft {
+  background-image: linear-gradient(
+    180deg,
+    var(--card-accent-soft) 0%,
+    var(--surface) 38%
+  );
+}
+
+.card-accent h3,
+.card-accent h4,
+.card-accent .format-tag {
+  color: var(--card-accent-head);
+}
+
+.card-accent--teal {
+  --card-accent: var(--teal);
+  --card-accent-head: var(--teal-dark);
+  --card-accent-soft: rgba(0, 196, 162, 0.07);
+}
+
+.card-accent--blue {
+  --card-accent: var(--blue-primary);
+  --card-accent-head: var(--blue-primary);
+  --card-accent-soft: rgba(36, 105, 220, 0.08);
+}
+
+.card-accent--pink {
+  --card-accent: var(--pink);
+  --card-accent-head: #d1588f;
+  --card-accent-soft: rgba(255, 169, 207, 0.14);
 }
 
 .service-card__desc {
@@ -717,15 +800,14 @@ p:last-child {
 }
 
 .step-item {
-  background-color: var(--background);
-  border-radius: var(--radius-md);
   padding: 1.5rem;
   position: relative;
 }
 
 .step-item--highlight {
   background-color: var(--teal-light);
-  border: 1px solid rgba(0, 196, 162, 0.35);
+  border-color: rgba(0, 196, 162, 0.35);
+  border-top-color: var(--teal);
 }
 
 .step-num {
@@ -758,11 +840,8 @@ p:last-child {
 }
 
 .pricing-card {
-  background-color: var(--surface);
-  border-radius: var(--radius-md);
   padding: 2rem;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(44, 34, 46, 0.08);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -845,10 +924,7 @@ p:last-child {
 }
 
 .format-card {
-  background-color: var(--background);
-  border-radius: var(--radius-md);
   padding: 1.75rem;
-  border: 1px solid rgba(44, 34, 46, 0.08);
 }
 
 .format-tag {
@@ -885,55 +961,60 @@ p:last-child {
   border: 1px solid rgba(44, 34, 46, 0.08);
 }
 
-.contact-intro h2 {
-  margin-bottom: 0.75rem;
+.contact-box--clean {
+  justify-items: center;
 }
 
-.contact-actions {
-  display: flex;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-  margin-top: 1.75rem;
+.contact-head {
+  margin-bottom: 2rem;
 }
 
-.contact-cards {
+.contact-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+}
+
+.contact-link {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.contact-mini {
-  background-color: var(--background);
+  align-items: center;
+  gap: 0.15rem;
+  text-align: center;
+  background-color: var(--teal-light);
+  border: 1px solid rgba(0, 196, 162, 0.22);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
-  border: 1px solid rgba(44, 34, 46, 0.06);
+  padding: 1.35rem 1rem;
 }
 
-.contact-mini h4 {
-  font-size: var(--fs-sm);
+.contact-link__label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--blue-secondary);
-  margin-bottom: 0.25rem;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  margin-bottom: 0.3rem;
 }
 
-.contact-mini p {
-  font-size: var(--fs-base);
+.contact-link a {
+  font-size: var(--fs-lg);
   font-weight: 700;
-  margin-bottom: 0.15rem;
-}
-
-.contact-mini a {
   color: var(--darker);
+  transition: color 0.2s ease;
 }
 
-.contact-mini a:hover {
+.contact-link a:hover {
   color: var(--blue-primary);
 }
 
-.subtle {
+.contact-link__note {
   font-size: var(--fs-xs);
   color: rgba(44, 34, 46, 0.7);
+  margin-top: 0.3rem;
 }
 
 /* FOOTER */
@@ -992,11 +1073,11 @@ p:last-child {
 
 /* MEDIA QUERIES (Tablet & Desktop) */
 @media (min-width: 640px) {
-  .cats {
-    grid-template-columns: repeat(2, 1fr);
+  .facts-strip {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .split-cards {
+  .cats {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1008,8 +1089,7 @@ p:last-child {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .contact-cards {
-    display: grid;
+  .contact-links {
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -1027,7 +1107,7 @@ p:last-child {
   }
 
   .about-grid {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 3rem;
   }
 
@@ -1041,10 +1121,6 @@ p:last-child {
 
   .pricing-grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .contact-box {
-    grid-template-columns: 1fr;
   }
 }
 
