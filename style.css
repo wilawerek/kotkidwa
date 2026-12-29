@@ -1,3 +1,20 @@
+/* Bricolage Grotesque, licencja OFL: assets/fonts/OFL.txt */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/bricolage-latin.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/bricolage-latin-ext.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+}
+
 :root {
   /* Kolory z motywu kotkidwa */
   --blue-primary: #2469dc;
@@ -16,7 +33,7 @@
   --orange-red: #ff4c10;
 
   /* Typografia */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -24,6 +41,11 @@
   --fs-xl: 1.35rem;
   --fs-2xl: clamp(1.85rem, 4vw, 2.75rem);
   --fs-3xl: clamp(2.35rem, 5.2vw, 3.6rem);
+
+  /* Małe figury zamiast ptaszków i kropek */
+  --fig-triangle: polygon(60% 4%, 96% 92%, 4% 92%);
+  --fig-quad: polygon(14% 6%, 96% 16%, 90% 96%, 4% 86%);
+  --fig-pentagon: polygon(50% 2%, 98% 38%, 80% 96%, 20% 96%, 2% 38%);
 
   /* Odstępy i promienie */
   --radius-sm: 8px;
@@ -148,11 +170,6 @@ p:last-child {
   margin-right: auto;
 }
 
-/* Nagłówek z lewej, treść z prawej (O mnie, Pytania) */
-.split {
-  display: grid;
-  grid-template-columns: 1fr;
-}
 
 .section-sub {
   font-size: var(--fs-lg);
@@ -376,15 +393,41 @@ p:last-child {
 }
 
 .badge-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: var(--fs-sm);
   font-weight: 600;
 }
 
-.badge-item::before {
-  content: "✓";
-  font-weight: 800;
-  margin-right: 0.45rem;
+/* Figury jako punktory: trójkąt, czworokąt, pięciokąt na zmianę */
+.badge-item::before,
+.pricing-features li::before {
+  content: "";
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  background-color: var(--fig-color, var(--teal));
+  clip-path: var(--fig-triangle);
 }
+
+.badge-item:nth-child(3n + 2)::before,
+.pricing-features li:nth-child(3n + 2)::before {
+  clip-path: var(--fig-quad);
+}
+
+.badge-item:nth-child(3n)::before,
+.pricing-features li:nth-child(3n)::before {
+  clip-path: var(--fig-pentagon);
+}
+
+.badge-item { --fig-color: var(--blue-primary); }
+.badge-item:nth-child(3n + 2) { --fig-color: var(--teal-dark); }
+.badge-item:nth-child(3n) { --fig-color: var(--darker); }
+
+.pricing-features li:nth-child(3n + 2) { --fig-color: var(--blue-primary); }
+.pricing-features li:nth-child(3n) { --fig-color: var(--pink); }
+.pricing-card--dark li:nth-child(3n + 2) { --fig-color: #ffffff; }
 
 /* ZDJĘCIA Z FIGURAMI W TLE
    Figurę ustawia się w HTML, w atrybucie style: --color --size --x --y --rot (opcjonalnie --round). */
@@ -397,6 +440,7 @@ p:last-child {
 }
 
 .cutout--hero { max-width: 340px; }
+.cutout--about { max-width: 460px; }
 .cutout--cat { max-width: 420px; }
 
 .cutout--cat img {
@@ -440,14 +484,83 @@ p:last-child {
   line-height: 1.7;
 }
 
-.about-facts {
-  margin-top: 2rem;
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem 4rem;
 }
 
-.about-facts strong {
+/* Szkolenia i certyfikaty */
+.certs {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.certs-title {
+  margin-bottom: 1rem;
+}
+
+.cert {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: 0.1rem 1rem;
+}
+
+.cert-figure {
+  grid-row: span 2;
+  width: 1.75rem;
+  overflow: visible;
+  fill: var(--color);
+  stroke: var(--color);
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+
+.cert-year {
+  font-size: var(--fs-sm);
+  grid-column: 2;
+}
+
+.cert-name {
+  grid-column: 2;
+}
+
+.cert-name strong {
   display: block;
-  font-size: var(--fs-lg);
   color: var(--darker);
+}
+
+.cert-open {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.cert-popover {
+  width: min(840px, 92vw);
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.cert-popover::backdrop {
+  background-color: rgba(21, 16, 23, 0.75);
+}
+
+.cert-popover img {
+  width: 100%;
+  margin-bottom: 1rem;
 }
 
 .cats {
@@ -614,10 +727,6 @@ p:last-child {
   color: rgba(255, 255, 255, 0.7);
 }
 
-.pricing-card--dark .pricing-features li::before {
-  color: var(--teal);
-}
-
 .pricing-card--dark .btn--primary:hover {
   background-color: var(--pink);
   color: var(--darker);
@@ -654,33 +763,32 @@ p:last-child {
 }
 
 .pricing-features li {
-  position: relative;
-  padding-left: 1.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
 }
 
 .pricing-features li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--teal-dark);
-  font-weight: 800;
+  position: relative;
+  top: 0.1em;
 }
 
-/* FORMY SPOTKAŃ */
-.formats-grid {
+/* GDZIE SIĘ SPOTKAMY: wiersze na całą szerokość, żeby nie łączyły się z kolumnami cen */
+.formats {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.formats h3 {
+  margin-bottom: 1rem;
+}
+
+.formats li {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 0.15rem 2rem;
 }
 
-.format-card {
-  padding: 0 clamp(0rem, 4vw, 2.75rem);
-}
-
-.format-card h3 {
-  font-size: var(--fs-lg);
-  margin-bottom: 0.4rem;
+.formats strong {
+  color: var(--darker);
 }
 
 /* PYTANIA */
@@ -828,13 +936,18 @@ p:last-child {
   margin-top: 0.5rem;
 }
 
+.footer-title {
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
 .footer-nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  display: grid;
+  gap: 0.4rem;
 }
 
 .footer-nav a {
@@ -848,11 +961,18 @@ p:last-child {
   text-decoration: underline;
 }
 
-.copyright {
-  font-size: var(--fs-xs);
-  color: rgba(244, 232, 236, 0.6);
-  text-align: center;
-  margin-top: 2rem;
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.75rem;
+  font-size: var(--fs-sm);
+  color: rgba(244, 232, 236, 0.75);
+}
+
+.footer-bottom p {
+  margin: 0;
 }
 
 /* MOBILE: logo i przycisk w jednym wierszu, menu pod spodem przewijane w bok */
@@ -904,12 +1024,29 @@ p:last-child {
     order: 1;
   }
 
-  .formats-grid {
+  .pricing-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .pricing-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .formats li {
+    grid-template-columns: 12rem 1fr;
+  }
+
+  .cert {
+    grid-template-columns: 1.75rem 6rem 1fr auto;
+  }
+
+  .cert-figure,
+  .cert-open {
+    grid-row: auto;
+  }
+
+  .cert-name {
+    grid-column: 3;
+  }
+
+  .cert-open {
+    grid-column: 4;
   }
 
   .footer-inner {
@@ -925,13 +1062,20 @@ p:last-child {
     gap: 3.5rem;
   }
 
-  .split {
+  .about-grid {
     grid-template-columns: 0.85fr 1.15fr;
-    gap: 4rem;
   }
 
   .cards--services {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Wspólne wiersze: nagłówki, opisy i listy zaczynają się na tej samej wysokości */
+  .service-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
 
   .timeline {

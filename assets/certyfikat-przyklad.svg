@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 594" width="840" height="594" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="840" height="594" fill="#ffeff3"/>
+  <polygon points="60,40 210,60 200,200 40,180" fill="#00c4a2"/>
+  <polygon points="720,400 800,545 640,545" fill="#2469dc"/>
+  <text x="420" y="290" font-size="56" font-weight="800" fill="#151017">PRZYKŁAD</text>
+  <text x="420" y="345" font-size="26" fill="#2c222e">tu pojawi się skan certyfikatu</text>
+</svg>

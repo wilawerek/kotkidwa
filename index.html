@@ -20,6 +20,8 @@
       content="https://wilawerek.github.io/kotkidwa/assets/kotkidwa_logo.png"
     />
     <meta property="og:locale" content="pl_PL" />
+    <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/bricolage-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -32,6 +34,8 @@
       <defs>
         <polygon id="shape-triangle" points="120,15 185,175 15,175" />
         <polygon id="shape-quad" points="30,20 180,40 170,180 10,160" />
+        <!-- "stół" do zdjęcia w O mnie, w układzie współrzędnych tego zdjęcia (680 × 760) -->
+        <polygon id="shape-table" points="12,515 190,515 420,630 590,745 12,745" />
         <polygon id="shape-pentagon" points="100,12 184,73 152,171 48,171 16,73" />
       </defs>
     </svg>
@@ -114,7 +118,7 @@
             </article>
             <article class="service-card service-card--blue">
               <h3>Zmiany w życiu kota</h3>
-              <p class="service-card__desc">Koty lubią, gdy jest po staremu. Jeśli szykuje się coś nowego, pomogę Ci przygotować dom i przejść przez zmianę spokojnie, w kocim tempie.</p>
+              <p class="service-card__desc">Koty lubią, gdy jest po staremu. Jeśli szykuje się coś nowego, pomogę Ci przygotować dom i przejść przez zmianę spokojnie, krok po kroku i w kocim tempie.</p>
               <ul class="line-list">
                 <li>przeprowadzka lub remont</li>
                 <li>dziecko w domu</li>
@@ -122,11 +126,11 @@
               </ul>
             </article>
             <article class="service-card service-card--pink">
-              <h3>Lepsza relacja na co dzień</h3>
+              <h3>Lepsza relacja</h3>
               <p class="service-card__desc">Nie musisz czekać na kłopoty. Czasem mała zmiana w zabawie, przestrzeni albo codziennych rytuałach wystarczy, żebyście lepiej się dogadywali.</p>
               <ul class="line-list">
                 <li>czytanie mowy ciała kota</li>
-                <li>zabawa zgodna z instynktem łowieckim</li>
+                <li>zabawa w polowanie</li>
                 <li>spokojne, przewidywalne rytuały</li>
               </ul>
             </article>
@@ -199,10 +203,15 @@
       <!-- O MNIE + KOTY -->
       <section class="section section--light" id="o-mnie">
         <div class="wrap">
-          <div class="split">
-            <div class="section-head">
-              <p class="kicker">O mnie</p>
-              <h2>Patrzę na świat oczami kota</h2>
+          <div class="section-head">
+            <p class="kicker">O mnie</p>
+            <h2>Patrzę na świat oczami kota</h2>
+          </div>
+          <div class="about-grid">
+            <div class="cutout cutout--about">
+              <svg class="shape" style="--color: var(--pink); --size: 88%; --x: 9%; --y: -4%; --rot: 0deg" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-quad" /></svg>
+              <svg class="shape" style="--color: var(--teal-dark); --size: 100%; --round: 24" viewBox="0 0 680 760" aria-hidden="true"><use href="#shape-table" /></svg>
+              <img src="assets/natalia.webp" alt="Uśmiechnięta Natalia opiera się o stół" width="680" height="760" loading="lazy" />
             </div>
             <div class="about-text">
               <p>
@@ -215,10 +224,53 @@
                 odłożyć własne założenia i wejść w jego świat. Z kotami jest tak samo. Dlatego
                 najpierw sprawdzam, czego kot potrzebuje, co go niepokoi, a co sprawia mu radość.
               </p>
-              <ul class="line-list about-facts">
-                <li><strong>Certyfikat PAZiA</strong> Polska Akademia Zoopsychologii i&nbsp;Animaloterapii</li>
-                <li><strong>Antropologia kulturowa</strong> uczy słuchać bez uprzedzeń</li>
-              </ul>
+            </div>
+          </div>
+
+          <div class="certs">
+            <h3 class="certs-title">Szkolenia i certyfikaty</h3>
+            <!-- TODO: podmienić lata, nazwy i skany (assets/certyfikat-przyklad.svg) na prawdziwe -->
+            <ul class="line-list">
+              <li class="cert">
+                <svg class="cert-figure" style="--color: var(--teal)" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-quad" /></svg>
+                <span class="cert-year">Rok</span>
+                <span class="cert-name"><strong>Certyfikat behawiorystki kotów</strong> Polska Akademia Zoopsychologii i&nbsp;Animaloterapii</span>
+                <button class="cert-open" type="button" popovertarget="cert-1" aria-label="Zobacz skan: Certyfikat behawiorystki kotów">Zobacz skan</button>
+              </li>
+              <li class="cert">
+                <svg class="cert-figure" style="--color: var(--blue-primary)" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-pentagon" /></svg>
+                <span class="cert-year">Rok</span>
+                <span class="cert-name"><strong>Przykładowe szkolenie 1</strong> Nazwa organizatora</span>
+                <button class="cert-open" type="button" popovertarget="cert-2" aria-label="Zobacz skan: Przykładowe szkolenie 1">Zobacz skan</button>
+              </li>
+              <li class="cert">
+                <svg class="cert-figure" style="--color: var(--pink)" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-triangle" /></svg>
+                <span class="cert-year">Rok</span>
+                <span class="cert-name"><strong>Przykładowe szkolenie 2</strong> Nazwa organizatora</span>
+                <button class="cert-open" type="button" popovertarget="cert-3" aria-label="Zobacz skan: Przykładowe szkolenie 2">Zobacz skan</button>
+              </li>
+              <li class="cert">
+                <svg class="cert-figure" style="--color: var(--teal)" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-pentagon" /></svg>
+                <span class="cert-year">Rok</span>
+                <span class="cert-name"><strong>Przykładowe szkolenie 3</strong> Nazwa organizatora</span>
+                <button class="cert-open" type="button" popovertarget="cert-4" aria-label="Zobacz skan: Przykładowe szkolenie 3">Zobacz skan</button>
+              </li>
+            </ul>
+            <div class="cert-popover" id="cert-1" popover>
+              <img src="assets/certyfikat-przyklad.svg" alt="Skan: Certyfikat behawiorystki kotów" width="840" height="594" loading="lazy" />
+              <button class="btn btn--primary" type="button" popovertarget="cert-1" popovertargetaction="hide">Zamknij</button>
+            </div>
+            <div class="cert-popover" id="cert-2" popover>
+              <img src="assets/certyfikat-przyklad.svg" alt="Skan: Przykładowe szkolenie 1" width="840" height="594" loading="lazy" />
+              <button class="btn btn--primary" type="button" popovertarget="cert-2" popovertargetaction="hide">Zamknij</button>
+            </div>
+            <div class="cert-popover" id="cert-3" popover>
+              <img src="assets/certyfikat-przyklad.svg" alt="Skan: Przykładowe szkolenie 2" width="840" height="594" loading="lazy" />
+              <button class="btn btn--primary" type="button" popovertarget="cert-3" popovertargetaction="hide">Zamknij</button>
+            </div>
+            <div class="cert-popover" id="cert-4" popover>
+              <img src="assets/certyfikat-przyklad.svg" alt="Skan: Przykładowe szkolenie 3" width="840" height="594" loading="lazy" />
+              <button class="btn btn--primary" type="button" popovertarget="cert-4" popovertargetaction="hide">Zamknij</button>
             </div>
           </div>
 
@@ -266,7 +318,7 @@
           <div class="section-head">
             <p class="kicker">Cennik</p>
             <h2>Ile to kosztuje?</h2>
-            <p class="section-sub">Spotykamy się u Ciebie w domu albo online.</p>
+            <p class="section-sub">Każdą konsultację, pierwszą i kolejną, umówisz w domu albo online.</p>
           </div>
 
           <div class="pricing-grid">
@@ -294,21 +346,20 @@
             </article>
           </div>
 
-          <div class="formats-grid">
-            <div class="format-card">
-              <h3>W Twoim domu</h3>
-              <p>
-                Widzę kota w jego otoczeniu, układ mieszkania i codzienne relacje. Poznań
-                i&nbsp;najbliższe okolice, a dojazd dalej ustalamy indywidualnie.
-              </p>
-            </div>
-            <div class="format-card">
-              <h3>Online</h3>
-              <p>
-                Dobre rozwiązanie w całej Polsce i dla kotów, które bardzo boją się gości.
-                Wystarczy stabilny internet i kamera.
-              </p>
-            </div>
+          <div class="formats">
+            <h3>Gdzie się spotkamy? Wybierasz Ty.</h3>
+            <ul class="line-list">
+              <li>
+                <strong>W Twoim domu</strong>
+                <span>Widzę kota w jego otoczeniu, układ mieszkania i codzienne relacje. Poznań
+                i&nbsp;najbliższe okolice, a dojazd dalej ustalamy indywidualnie.</span>
+              </li>
+              <li>
+                <strong>Online</strong>
+                <span>Dobre rozwiązanie w całej Polsce i dla kotów, które bardzo boją się gości.
+                Wystarczy stabilny internet i kamera.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -317,7 +368,7 @@
 
       <!-- PYTANIA -->
       <section class="section section--light" id="pytania">
-        <div class="wrap split">
+        <div class="wrap">
           <div class="section-head">
             <p class="kicker">Pytania</p>
             <h2>Zanim napiszesz</h2>
@@ -374,7 +425,7 @@
               -->
               <li class="contact-link">
                 <span class="contact-link__label">Instagram</span>
-                <a href="https://instagram.com/kotkidwa" rel="noopener" target="_blank">@kotkidwa</a>
+                <a href="https://www.instagram.com/kotkidw.a/" rel="noopener" target="_blank">@kotkidw.a</a>
               </li>
             </ul>
           </div>
@@ -393,6 +444,7 @@
           <p class="footer-desc">Natalia, behawiorystka kotów. Poznań i online.</p>
         </div>
         <nav class="footer-nav" aria-label="Nawigacja w stopce">
+          <p class="footer-title">Na stronie</p>
           <ul>
             <li><a href="#uslugi">W czym pomagam</a></li>
             <li><a href="#jak-pracuje">Jak pracuję</a></li>
@@ -402,9 +454,18 @@
             <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </nav>
+        <div class="footer-nav">
+          <p class="footer-title">Kontakt</p>
+          <ul>
+            <li><a href="mailto:kontakt@kotkidwa.pl">kontakt@kotkidwa.pl</a></li>
+            <li><a href="https://www.instagram.com/kotkidw.a/" rel="noopener" target="_blank">Instagram @kotkidw.a</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="wrap">
-        <p class="copyright">&copy; 2026 KOTKIDWA</p>
+      <div class="wrap footer-bottom">
+        <!-- TODO: dane firmy (imię i nazwisko / nazwa, adres, NIP) oraz link do polityki prywatności -->
+        <p>&copy; 2026 KOTKIDWA</p>
+        <p>Konsultacja behawioralna nie zastępuje wizyty u weterynarza.</p>
       </div>
     </footer>
   </body>
