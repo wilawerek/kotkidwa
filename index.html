@@ -6,11 +6,7 @@
     <title>KOTKIDWA – behawiorystyka kotów | Natalia (PAZiA)</title>
     <meta
       name="description"
-      content="Behawiorystka kotów Natalia (PAZiA) • Poznań i online. Konsultacje stacjonarne i zdalne, pisemny plan działania oraz bezpłatny follow-up w cenie każdej wizyty."
-    />
-    <meta
-      name="keywords"
-      content="behawiorysta kotów, behawiorystyka kotów, konsultacja behawioralna, koty Poznań, KOTKIDWA, Natalia PAZiA"
+      content="Behawiorystka kotów Natalia (PAZiA) • Poznań i online. Konsultacje w domu i zdalnie, pisemne zalecenia i rozmowa kontrolna w cenie każdej konsultacji."
     />
     <link rel="icon" type="image/png" href="assets/kotkidwa_logo.png" />
     <meta property="og:type" content="website" />
@@ -27,12 +23,16 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!--
+      Figury w tle zdjęć. Kształt wybiera się przez href="#shape-…", resztę ustawia się w style:
+      color (kolor z palety), size (szerokość), x / y (pozycja od lewej / od góry), rot (obrót).
+      Procenty liczą się względem zdjęcia, więc układ skaluje się razem z nim.
+    -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
-        <path
-          id="saw-zigzag"
-          d="M 0,0 H 1200 V 20 Q 1197,32 1188,32 Q 1179,32 1176,20 Q 1173,8 1164,8 Q 1155,8 1152,20 Q 1149,32 1140,32 Q 1131,32 1128,20 Q 1125,8 1116,8 Q 1107,8 1104,20 Q 1101,32 1092,32 Q 1083,32 1080,20 Q 1077,8 1068,8 Q 1059,8 1056,20 Q 1053,32 1044,32 Q 1035,32 1032,20 Q 1029,8 1020,8 Q 1011,8 1008,20 Q 1005,32 996,32 Q 987,32 984,20 Q 981,8 972,8 Q 963,8 960,20 Q 957,32 948,32 Q 939,32 936,20 Q 933,8 924,8 Q 915,8 912,20 Q 909,32 900,32 Q 891,32 888,20 Q 885,8 876,8 Q 867,8 864,20 Q 861,32 852,32 Q 843,32 840,20 Q 837,8 828,8 Q 819,8 816,20 Q 813,32 804,32 Q 795,32 792,20 Q 789,8 780,8 Q 771,8 768,20 Q 765,32 756,32 Q 747,32 744,20 Q 741,8 732,8 Q 723,8 720,20 Q 717,32 708,32 Q 699,32 696,20 Q 693,8 684,8 Q 675,8 672,20 Q 669,32 660,32 Q 651,32 648,20 Q 645,8 636,8 Q 627,8 624,20 Q 621,32 612,32 Q 603,32 600,20 Q 597,8 588,8 Q 579,8 576,20 Q 573,32 564,32 Q 555,32 552,20 Q 549,8 540,8 Q 531,8 528,20 Q 525,32 516,32 Q 507,32 504,20 Q 501,8 492,8 Q 483,8 480,20 Q 477,32 468,32 Q 459,32 456,20 Q 453,8 444,8 Q 435,8 432,20 Q 429,32 420,32 Q 411,32 408,20 Q 405,8 396,8 Q 387,8 384,20 Q 381,32 372,32 Q 363,32 360,20 Q 357,8 348,8 Q 339,8 336,20 Q 333,32 324,32 Q 315,32 312,20 Q 309,8 300,8 Q 291,8 288,20 Q 285,32 276,32 Q 267,32 264,20 Q 261,8 252,8 Q 243,8 240,20 Q 237,32 228,32 Q 219,32 216,20 Q 213,8 204,8 Q 195,8 192,20 Q 189,32 180,32 Q 171,32 168,20 Q 165,8 156,8 Q 147,8 144,20 Q 141,32 132,32 Q 123,32 120,20 Q 117,8 108,8 Q 99,8 96,20 Q 93,32 84,32 Q 75,32 72,20 Q 69,8 60,8 Q 51,8 48,20 Q 45,32 36,32 Q 27,32 24,20 Q 21,8 12,8 Q 3,8 0,20 Z"
-        />
+        <polygon id="shape-triangle" points="120,15 185,175 15,175" />
+        <polygon id="shape-quad" points="30,20 180,40 170,180 10,160" />
+        <polygon id="shape-pentagon" points="100,12 184,73 152,171 48,171 16,73" />
       </defs>
     </svg>
     <a class="skip-link" href="#content">Przejdź do treści</a>
@@ -40,17 +40,16 @@
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
-          <img src="assets/kotkidwa_logo_cropped.png" alt="Logo KOTKIDWA" width="48" height="48" />
+          <img src="assets/kotkidwa_logo_cropped.png" alt="" width="48" height="48" />
           <span>KOTKIDWA</span>
         </a>
-        <nav aria-label="Nawigacja główna">
+        <nav class="site-nav" aria-label="Nawigacja główna">
           <ul class="nav">
+            <li><a href="#uslugi">W czym pomagam</a></li>
+            <li><a href="#jak-pracuje">Jak pracuję</a></li>
             <li><a href="#o-mnie">O mnie</a></li>
-            <li><a href="#kocie-muzy">Koty</a></li>
-            <li><a href="#filozofia">Podejście</a></li>
-            <li><a href="#uslugi">Usługi</a></li>
             <li><a href="#cennik">Cennik</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="#pytania">Pytania</a></li>
           </ul>
         </nav>
         <a class="btn btn--nav" href="#kontakt">Umów konsultację</a>
@@ -62,470 +61,302 @@
       <section class="hero" id="top">
         <div class="wrap hero-inner">
           <div class="hero-text">
-            <p class="kicker kicker--hero">Behawiorystyka kotów &bull; Poznań i online</p>
-            <h1>Witaj w świecie <span class="accent">KOTKIDWA</span>!</h1>
+            <p class="kicker">Behawiorystka kotów &bull; Poznań i online</p>
+            <h1>Twój kot nie jest złośliwy. <span class="accent">Próbuje Ci coś powiedzieć.</span></h1>
             <p class="lead">
-              Cześć! Mam na imię Natalia i jestem behawiorystką kotów (<abbr
-                title="Polska Akademia Zoopsychologii i Animaloterapii"
-                >PAZiA</abbr
-              >). Moja przygoda z kocim światem rozpoczęła się ponad pięć lat temu, kiedy w moim
-              życiu pojawiły się Lilo i Pixie. Moje dwie wyjątkowe kotki zainspirowały mnie do
-              głębszego zrozumienia kocich osobowości. To właśnie one są sercem i duszą KOTKIDWA.
+              Cześć, jestem Natalia! Pomogę Ci zrozumieć, o co chodzi Twojemu kotu, i ułożyć plan,
+              który da się wprowadzić w Waszym domu bez rewolucji.
             </p>
             <div class="hero-actions">
               <a class="btn btn--primary" href="#kontakt">Umów konsultację</a>
-              <a class="btn btn--ghost" href="#uslugi">Zobacz ofertę</a>
+              <a class="btn btn--ghost" href="#uslugi">Zobacz, w czym pomagam</a>
             </div>
-            <div class="hero-badges">
-              <span class="badge-item">Certyfikat PAZiA</span>
-              <span class="badge-item">Poznań &bull; cała Polska online</span>
-              <span class="badge-item">Follow-up w cenie</span>
-            </div>
+            <ul class="hero-badges">
+              <li class="badge-item">Certyfikat PAZiA</li>
+              <li class="badge-item">Pisemne zalecenia</li>
+              <li class="badge-item">Rozmowa po miesiącu w cenie</li>
+            </ul>
           </div>
-          <div class="hero-media">
-            <div class="hero-shapes">
-              <!-- Trójkąt (lewy-dół) -->
-              <svg class="rounded-triangle" viewBox="0 0 200 200" aria-hidden="true">
-                <polygon points="120,15 185,175 15,175" />
-              </svg>
-              <!-- Czworobok (prawy-góra) -->
-              <svg class="rounded-square" viewBox="0 0 200 200" aria-hidden="true">
-                <polygon points="30,20 180,40 170,180 10,160" />
-              </svg>
-              <!-- Obrazek na wierzchu -->
-              <img
-                class="hero-photo"
-                src="assets/hero_natka.png"
-                alt="Natalia - behawiorystka kotów"
-                width="300"
-                height="450"
-              />
-            </div>
+          <div class="cutout cutout--hero">
+            <svg class="shape" style="--color: var(--teal-dark); --size: 64%; --x: 16%; --y: 0%; --rot: 0deg" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-quad" /></svg>
+            <svg class="shape" style="--color: var(--blue-primary); --size: 66%; --x: 16%; --y: 60%; --rot: 0deg" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-triangle" /></svg>
+            <img
+              src="assets/hero_natka.webp"
+              alt="Natalia bawi się wędką z rudym kotem"
+              width="900"
+              height="1350"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </section>
 
-      <div class="divider divider--hero" role="presentation">
-        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <rect class="saw__b" width="1200" height="40" />
-          <use class="saw__a" href="#saw-zigzag" />
-        </svg>
-      </div>
+      <div class="divider" style="--c-a: var(--background); --c-b: var(--surface)" aria-hidden="true"></div>
 
-      <!-- O MNIE -->
+      <!-- W CZYM POMAGAM -->
+      <section class="section section--light" id="uslugi">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">W czym pomagam</p>
+            <h2>Brzmi znajomo?</h2>
+            <p class="section-sub">Nie musisz wiedzieć, skąd bierze się problem. Wystarczy, że opowiesz mi, co się dzieje.</p>
+          </div>
+
+          <div class="cards--services">
+            <article class="service-card card-accent card-accent--teal card-accent--soft">
+              <h3>Trudne zachowania</h3>
+              <p class="service-card__desc">Agresja, lęk, sikanie poza kuwetą czy nocne miauczenie to często reakcja na stres, frustrację albo coś w otoczeniu. Poszukamy przyczyny, zamiast walczyć z objawami.</p>
+              <ul class="bullet-list">
+                <li>załatwianie się poza kuwetą</li>
+                <li>agresja wobec ludzi lub zwierząt</li>
+                <li>lęk, chowanie się, wokalizacja</li>
+              </ul>
+            </article>
+            <article class="service-card card-accent card-accent--blue card-accent--soft">
+              <h3>Zmiany w życiu kota</h3>
+              <p class="service-card__desc">Koty lubią, gdy jest po staremu. Jeśli szykuje się coś nowego, pomogę Ci przygotować dom i przejść przez zmianę spokojnie, w kocim tempie.</p>
+              <ul class="bullet-list">
+                <li>przeprowadzka lub remont</li>
+                <li>dziecko w domu</li>
+                <li>drugi kot i bezpieczne zapoznanie</li>
+              </ul>
+            </article>
+            <article class="service-card card-accent card-accent--pink card-accent--soft">
+              <h3>Lepsza relacja na co dzień</h3>
+              <p class="service-card__desc">Nie musisz czekać na kłopoty. Czasem mała zmiana w zabawie, przestrzeni albo codziennych rytuałach wystarczy, żebyście lepiej się dogadywali.</p>
+              <ul class="bullet-list">
+                <li>czytanie mowy ciała kota</li>
+                <li>zabawa zgodna z instynktem łowieckim</li>
+                <li>spokojne, przewidywalne rytuały</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" style="--c-a: var(--surface); --c-b: var(--background)" aria-hidden="true"></div>
+
+      <!-- JAK PRACUJĘ -->
+      <section class="section" id="jak-pracuje">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">Jak pracuję</p>
+            <h2>Od pierwszej rozmowy do spokojniejszego domu</h2>
+            <p class="section-sub">Po spotkaniu nie zostajecie z tym sami.</p>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-item card-accent card-accent--teal card-accent--soft">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Poznaję Was</h3>
+              <p>Rozmawiamy o kocie, domu, domownikach i o tym, co Cię martwi.</p>
+            </li>
+            <li class="step-item card-accent card-accent--teal card-accent--soft">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>Układamy plan</h3>
+              <p>Dostajesz konkretne wskazówki dopasowane do Waszych możliwości.</p>
+            </li>
+            <li class="step-item card-accent card-accent--teal card-accent--soft">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Masz to na piśmie</h3>
+              <p>Wszystkie zalecenia wysyłam Ci mailem, w jednym dokumencie.</p>
+            </li>
+            <li class="step-item card-accent card-accent--teal card-accent--soft">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3>Sprawdzamy efekty</h3>
+              <p>Po około miesiącu rozmawiamy online przez 30 minut i poprawiamy plan. To już jest w cenie.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="divider" style="--c-a: var(--background); --c-b: var(--surface)" aria-hidden="true"></div>
+
+      <!-- O MNIE + KOTY -->
       <section class="section section--light" id="o-mnie">
         <div class="wrap">
           <div class="section-head center">
             <p class="kicker">O mnie</p>
-            <h2>Moja misja: Od zrozumienia do harmonii</h2>
+            <h2>Patrzę na świat oczami kota</h2>
           </div>
 
           <div class="about-grid">
             <div class="about-text">
               <p>
-                Dzięki Lilo i Pixie wiem, jak kluczowe jest indywidualne podejście do każdego kota i
-                jego opiekuna. Wielu z nas kocha koty, ale czasem ich zachowania wydają się zagadką,
-                a nawet źródłem frustracji. Moim celem jest nie tylko pomoc w rozwiązywaniu trudnych
-                sytuacji behawioralnych, ale przede wszystkim nauka, jak budować świadomą relację z
-                kotem &ndash; opartą na zrozumieniu jego emocji, potrzeb i szacunku dla jego kociej
-                natury.
+                Wszystko zaczęło się ponad pięć lat temu, kiedy w moim życiu pojawiły się Lilo
+                i&nbsp;Pixie. Dwie kotki, dwa zupełnie różne charaktery. To dzięki nim wiem, że nie ma
+                jednej recepty dobrej dla każdego kota i każdego opiekuna.
               </p>
               <p>
-                Koty, tak jak ludzie, mają uczucia, które kształtują ich zachowania. Zmieniając
-                swoje podejście i ucząc się patrzeć ich oczami, możemy wpłynąć na ich postawę i
-                reakcje, prowadząc do prawdziwej harmonii we wspólnej przestrzeni.
+                Z antropologii kulturowej wyniosłam jedną ważną rzecz: żeby kogoś zrozumieć, trzeba
+                odłożyć własne założenia i wejść w jego świat. Z kotami jest tak samo. Zamiast
+                oceniać, sprawdzam, czego kot potrzebuje, co go niepokoi, a co sprawia mu radość.
               </p>
+              <blockquote class="pullquote">
+                Nie oceniam. Słucham, obserwuję i tłumaczę koci język na praktyczne wskazówki dla
+                Waszego domu.
+              </blockquote>
             </div>
-            <div class="about-cutout">
-              <svg
-                class="about-cutout__shape about-cutout__shape--square"
-                viewBox="0 0 200 200"
-                aria-hidden="true"
-              >
-                <polygon points="30,20 180,40 170,180 10,160" />
-              </svg>
-              <svg
-                class="about-cutout__shape about-cutout__shape--triangle"
-                viewBox="0 0 200 200"
-                aria-hidden="true"
-              >
-                <polygon points="120,15 185,175 15,175" />
-              </svg>
-              <img
-                class="about-cutout__img"
-                src="assets/hero_natka.png"
-                alt="Natalia - behawiorystka kotów"
-                width="600"
-                height="900"
-                loading="lazy"
-              />
-            </div>
+            <ul class="facts-strip">
+              <li><strong>Certyfikat PAZiA</strong><span>Polska Akademia Zoopsychologii i Animaloterapii</span></li>
+              <li><strong>Antropologia kulturowa</strong><span>uczy słuchać bez uprzedzeń</span></li>
+              <li><strong>5+ lat z Lilo i Pixie</strong><span>moimi najlepszymi nauczycielkami</span></li>
+            </ul>
           </div>
 
-          <ul class="facts-strip">
-            <li>
-              <strong>5+ lat</strong>
-              <span>codziennej pracy i opieki nad kotami</span>
-            </li>
-            <li>
-              <strong>PAZiA</strong>
-              <span>certyfikacja behawiorysty</span>
-            </li>
-            <li>
-              <strong>Antropologia</strong>
-              <span>spojrzenie na świat bez uprzedzeń</span>
-            </li>
-          </ul>
-
-          <div class="philosophy">
-            <div class="section-head center">
-              <h2 id="filozofia">Patrzę na świat oczami kota</h2>
-            </div>
-            <div class="about-text about-text--narrow">
-              <p>
-                Moje przygotowanie z zakresu antropologii kulturowej nauczyło mnie jednej, kluczowej
-                rzeczy: żeby zrozumieć drugiego człowieka (lub kota!), trzeba porzucić własne
-                założenia i wejść w jego świat. Zamiast oceniać zachowanie kota według ludzkich
-                norm, staram się odkryć, co próbuje nam powiedzieć swoim zachowaniem &ndash; czego
-                potrzebuje, co budzi w nim niepokój, a co sprawia mu radość.
-              </p>
-              <p>
-                Koty nie są „złośliwe" ani „dziwne" &ndash; komunikują się najlepiej, jak potrafią,
-                w ramach swojego języka. Moim zadaniem jest ten język odczytać i pomóc opiekunowi
-                nawiązać z kotem spokojną, opartą na szacunku i zaufaniu relację.
-              </p>
-            </div>
-            <blockquote class="pullquote">
-              Nie oceniam &ndash; słucham, obserwuję i tłumaczę koci język na praktyczne wskazówki
-              dla Waszego domu.
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <div class="divider divider--omnie" role="presentation">
-        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <rect class="saw__b" width="1200" height="40" />
-          <use class="saw__a" href="#saw-zigzag" />
-        </svg>
-      </div>
-
-      <!-- KOCIE MUZY -->
-      <section class="section" id="kocie-muzy">
-        <div class="wrap">
-          <div class="section-head center">
-            <p class="kicker">Inspiracja</p>
-            <h2>Poznajcie Lilo i Pixie &ndash; serce KOTKIDWA</h2>
-            <!-- <p class="section-sub">Moje kocie nauczycielki, dzięki którym powstało to miejsce.</p> -->
-          </div>
-
-          <div class="cats">
-            <div class="cat">
-              <div class="cat-cutout">
-                <svg
-                  class="cat-cutout__shape cat-cutout__shape--triangle"
-                  viewBox="0 0 200 200"
-                  aria-hidden="true"
-                >
-                  <polygon points="120,15 185,175 15,175" />
-                </svg>
-                <img
-                  class="cat-cutout__img"
-                  src="assets/lilo.png"
-                  alt="Lilo — szylkretowa kotka senior, Wojowniczka"
-                  width="600"
-                  height="600"
-                  loading="lazy"
-                />
+          <div class="cats-block" id="koty">
+            <h2 class="center">KOTKIDWA, czyli Lilo i Pixie</h2>
+            <div class="cats">
+              <div class="cat">
+                <div class="cutout cutout--cat">
+                  <svg class="shape" style="--color: var(--teal); --size: 78%; --x: 11%; --y: 11%; --rot: 0deg" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-triangle" /></svg>
+                  <img src="assets/lilo.webp" alt="Lilo, szylkretowa kotka" width="800" height="800" loading="lazy" />
+                </div>
+                <div class="cat-tile card-accent card-accent--teal">
+                  <h3>Lilo, legenda</h3>
+                  <p>
+                    Niedawno skończyła 20 lat! Ma cukrzycę i codziennie cierpliwie znosi zastrzyki
+                    z&nbsp;insuliny. Duma naszej pani weterynarz i dowód na to, ile potrafi wola życia.
+                  </p>
+                </div>
               </div>
-              <div class="cat-tile cat-tile--lilo">
-                <!-- <p class="cat-tile__badge">Wojowniczka &bull; 20 lat</p> -->
-                <h3>Lilo</h3>
-                <!-- <p>Prawdziwa legenda i chodzący dowód na to, że wola życia potrafi zdziałać cuda. Przeżyła sześć lat z cukrzycą i trudne operacje w zaawansowanym wieku &ndash; z godnością i niezwykłą siłą charakteru.</p> -->
-                <p>
-                  To prawdziwa legenda. Niedawno skończyła 20 lat! Dzielnie zmaga się z cukrzycą i
-                  każdego dnia cierpliwie znosi zastrzyki z insuliną. Silna, dzielna i pełna woli
-                  życia.
-                  <br />
-                  Lilo inspiruje do życia jak nikt inny. Jest dumą naszej pani weterynarz i
-                  chodzącym dowodem na to, że ogromna wola życia potrafi zdziałać cuda.
-                </p>
-              </div>
-            </div>
-
-            <div class="cat">
-              <div class="cat-cutout">
-                <svg
-                  class="cat-cutout__shape cat-cutout__shape--pentagon"
-                  viewBox="0 0 200 200"
-                  aria-hidden="true"
-                >
-                  <polygon points="100,12 184,73 152,171 48,171 16,73" />
-                </svg>
-                <img
-                  class="cat-cutout__img"
-                  src="assets/pixie.png"
-                  alt="Pixie — bura kotka, Lecząca Przytulaska"
-                  width="600"
-                  height="600"
-                  loading="lazy"
-                />
-              </div>
-              <div class="cat-tile cat-tile--pixie">
-                <!-- <p class="cat-tile__badge">Lecząca Przytulaska &bull; 15 lat</p> -->
-                <h3>Pixie</h3>
-                <p>
-                  Pixie ma około 15 lat, choć dokładny wiek to jej słodka tajemnica. Mimo że zmaga
-                  się z przewlekłym kocim katarem i alergiami pokarmowymi, które lubią się wzajemnie
-                  nakręcać, nie poddajemy się! Pixie to nasze słoneczko, które uwielbia się
-                  przytulać i rozdawać buziaki.
-                </p>
+              <div class="cat">
+                <div class="cutout cutout--cat">
+                  <svg class="shape" style="--color: var(--blue-primary); --size: 78%; --x: 11%; --y: 11%; --rot: 0deg" viewBox="0 0 200 200" aria-hidden="true"><use href="#shape-pentagon" /></svg>
+                  <img src="assets/pixie.webp" alt="Pixie, bura kotka z białym pyszczkiem" width="800" height="800" loading="lazy" />
+                </div>
+                <div class="cat-tile card-accent card-accent--blue">
+                  <h3>Pixie, przytulaska</h3>
+                  <p>
+                    Ma około 15 lat, a dokładny wiek to jej słodka tajemnica. Mimo przewlekłego
+                    kociego kataru i alergii pokarmowych chętnie się przytula i rozdaje buziaki.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div class="divider divider--kocie" role="presentation">
-        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <rect class="saw__b" width="1200" height="40" />
-          <use class="saw__a" href="#saw-zigzag" />
-        </svg>
-      </div>
-
-      <!-- USŁUGI -->
-      <section class="section section--light" id="uslugi">
-        <div class="wrap">
-          <div class="section-head center">
-            <p class="kicker">Co oferuję?</p>
-            <h2>Indywidualne wsparcie dla Ciebie i Twojego kota</h2>
-          </div>
-          <div>
-            <p class="services-intro">
-              W Kotki Dwa wierzę, że fundamentem harmonijnej relacji z kotem jest głębokie
-              zrozumienie jego języka, emocji i potrzeb. Dlatego każde spotkanie dopasowuję do
-              Waszej unikalnej sytuacji i proponuję rozwiązania skrojone na miarę &ndash; w Waszym
-              tempie i w komfortowym dla Was zakresie.
-            </p>
-          </div>
-
-          <div class="cards cards--services">
-            <article class="service-card card-accent card-accent--teal card-accent--soft">
-              <h3>Trudne zachowania</h3>
-              <p class="service-card__desc">
-                Koty nie bywają „złośliwe” – one próbują coś zakomunikować. Agresja, lęk,
-                załatwianie się poza kuwetą czy wokalizacja to często reakcja na stres, frustrację
-                albo niedopasowanie środowiska. Pomogę Ci dotrzeć do źródła problemu, analizując
-                codzienność, emocje i przestrzeń, w której żyje Twój kot.
-              </p>
-              <ul class="bullet-list">
-                <li>Diagnoza źródła zachowania</li>
-                <li>Analiza przestrzeni i zasobów kota</li>
-                <li>Stopniowe wygaszanie frustracji</li>
-              </ul>
-            </article>
-
-            <article class="service-card card-accent card-accent--blue card-accent--soft">
-              <h3>Zmiany w życiu kota</h3>
-              <p class="service-card__desc">
-                Nowy dom, remont, dziecko, adopcja kolejnego kota? Zmiany w otoczeniu są dla kota
-                wyzwaniem. Pomogę Ci przygotować przestrzeń i wdrożyć bezpieczne strategie przejścia
-                przez te sytuacje – tak, by minimalizować stres i wspierać poczucie bezpieczeństwa.
-              </p>
-              <ul class="bullet-list">
-                <li>Bezpieczne przygotowanie otoczenia</li>
-                <li>Socjalizacja z izolacją (nowy kot)</li>
-                <li>Wsparcie poczucia bezpieczeństwa</li>
-              </ul>
-            </article>
-
-            <article class="service-card card-accent card-accent--pink card-accent--soft">
-              <h3>Pogłębianie relacji i lepsze zrozumienie kota</h3>
-              <p class="service-card__desc">
-                Nie musisz czekać na problemy, by zadbać o dobrostan swojego kota. Jeśli chcesz
-                trafniej odczytywać jego sygnały, wzmacniać więź i wspólnie rozwijać dobre rytuały,
-                to idealny moment na wsparcie. Czasem wystarczą małe zmiany w komunikacji,
-                przestrzeni czy codziennych interakcjach, by wspólne życie stało się jeszcze
-                bardziej harmonijne.
-              </p>
-              <ul class="bullet-list">
-                <li>Trafne odczytywanie sygnałów mowy ciała</li>
-                <li>Zabawa stymulująca instynkt łowiecki</li>
-                <li>Budowanie bezpiecznych rytuałów</li>
-              </ul>
-            </article>
-          </div>
-
-          <!-- 4 KROKI KONSULTACJI -->
-          <div class="process-panel">
-            <div class="process-panel__header">
-              <h3>Każda pełna konsultacja obejmuje kompleksowe wsparcie:</h3>
-              <p>
-                Nie zostajesz sam po spotkaniu &ndash; przeprowadzam Cię przez cały proces zmian.
-              </p>
-            </div>
-            <ol class="steps-grid">
-              <li class="step-item card-accent card-accent--teal card-accent--soft">
-                <span class="step-num">01</span>
-                <h4>Analiza</h4>
-                <p>Szczegółowe poznanie tła behawioralnego, środowiska i relacji domowników.</p>
-              </li>
-              <li class="step-item card-accent card-accent--teal card-accent--soft">
-                <span class="step-num">02</span>
-                <h4>Plan</h4>
-                <p>Jasne, praktyczne wskazówki możliwe do wdrożenia bez rewolucji w domu.</p>
-              </li>
-              <li class="step-item card-accent card-accent--teal card-accent--soft">
-                <span class="step-num">03</span>
-                <h4>Podsumowanie</h4>
-                <p>Pisemny dokument ze wszystkimi omówionymi zaleceniami w jednym miejscu.</p>
-              </li>
-              <li class="step-item step-item--highlight card-accent card-accent--teal">
-                <span class="step-num">04</span>
-                <h4>Follow-up</h4>
-                <p>
-                  Bezpłatna rozmowa online (30 min) po ok. miesiącu, by ocenić postępy i dostosować
-                  plan.
-                </p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <div class="divider divider--uslugi" role="presentation">
-        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <rect class="saw__b" width="1200" height="40" />
-          <use class="saw__a" href="#saw-zigzag" />
-        </svg>
-      </div>
+      <div class="divider" style="--c-a: var(--surface); --c-b: var(--background-alt)" aria-hidden="true"></div>
 
       <!-- CENNIK -->
       <section class="section section--alt" id="cennik">
         <div class="wrap">
           <div class="section-head center">
-            <p class="kicker">Przejrzyste zasady</p>
-            <h2>Cennik konsultacji</h2>
-            <!-- <p class="section-sub">Każde spotkanie to indywidualna praca z Wami &ndash; z empatią, spokojem i bez pośpiechu.</p> -->
+            <p class="kicker">Cennik</p>
+            <h2>Ile to kosztuje?</h2>
+            <p class="section-sub">Spotykamy się u Ciebie w domu albo online.</p>
           </div>
 
           <div class="pricing-grid">
             <article class="pricing-card card-accent card-accent--teal">
-              <div class="pricing-card__header">
-                <h3>Pierwsza konsultacja</h3>
-                <p class="pricing-time">ok. 75&ndash;90 minut</p>
-              </div>
-              <div class="pricing-amount">
-                <span class="price-val">250</span><span class="price-cur">&nbsp;zł</span>
-              </div>
+              <h3>Pierwsza konsultacja</h3>
+              <p class="pricing-time">ok. 75&ndash;90 minut</p>
+              <p class="pricing-amount">250&nbsp;zł</p>
               <ul class="pricing-features">
-                <li>Pełna analiza zachowania i otoczenia</li>
-                <li>Pisemny plan działania na maila</li>
-                <li><strong>Follow-up (30 min) w cenie</strong></li>
+                <li>analiza zachowania i otoczenia kota</li>
+                <li>pisemne zalecenia na maila</li>
+                <li>30 minut rozmowy online po ok. miesiącu</li>
               </ul>
-              <a class="btn btn--primary btn--full" href="#kontakt">Wybieram tę konsultację</a>
+              <a class="btn btn--primary btn--full" href="#kontakt">Umów pierwszą konsultację</a>
             </article>
-
-            <article class="pricing-card card-accent card-accent--teal">
-              <div class="pricing-card__header">
-                <h3>Kolejna konsultacja</h3>
-                <p class="pricing-time">ok. 60 minut</p>
-              </div>
-              <div class="pricing-amount">
-                <span class="price-val">200</span><span class="price-cur">&nbsp;zł</span>
-              </div>
+            <article class="pricing-card card-accent card-accent--blue">
+              <h3>Kolejna konsultacja</h3>
+              <p class="pricing-time">ok. 60 minut</p>
+              <p class="pricing-amount">200&nbsp;zł</p>
               <ul class="pricing-features">
-                <li>Dalsza praca i nowe wyzwania</li>
-                <li>Aktualizacja zaleceń i strategii</li>
-                <li><strong>Follow-up (30 min) w cenie</strong></li>
+                <li>dalsza praca lub nowy temat</li>
+                <li>aktualizacja zaleceń</li>
+                <li>30 minut rozmowy online po ok. miesiącu</li>
               </ul>
-              <a class="btn btn--primary btn--full" href="#kontakt">Umów kolejną wizytę</a>
-            </article>
-
-            <article class="pricing-card card-accent card-accent--teal">
-              <div class="pricing-card__header">
-                <h3>Follow-up</h3>
-                <p class="pricing-time">30 minut online</p>
-              </div>
-              <div class="pricing-amount">
-                <span class="price-free">W cenie</span>
-              </div>
-              <ul class="pricing-features">
-                <li>Rozmowa kontrolna po ok. miesiącu</li>
-                <li>Weryfikacja postępów i trudności</li>
-                <li>Wliczona w każdą konsultację</li>
-              </ul>
-              <p class="pricing-note">
-                Dodatkowe spotkania kontrolne ustalane indywidualnie wg potrzeb.
-              </p>
+              <a class="btn btn--ghost btn--full" href="#kontakt">Umów kolejną konsultację</a>
             </article>
           </div>
 
-          <!-- FORMY SPOTKAŃ -->
           <div class="formats-grid">
-            <div class="format-card card-accent card-accent--blue">
-              <div class="format-tag">Stacjonarnie</div>
-              <h3>Konsultacja w Twoim domu</h3>
+            <div class="format-card">
+              <h3>W Twoim domu</h3>
               <p>
-                Spotkanie w naturalnym otoczeniu kota pozwala zaobserwować jego codzienną rutynę,
-                układ zasobów i relacje w przestrzeni.
-              </p>
-              <p class="format-meta">
-                Poznań i najbliższe okolice &bull; dojazd poza miasto ustalany indywidualnie
+                Widzę kota w jego otoczeniu, układ mieszkania i codzienne relacje. Poznań
+                i&nbsp;najbliższe okolice, a dojazd dalej ustalamy indywidualnie.
               </p>
             </div>
-            <div class="format-card card-accent card-accent--pink">
-              <div class="format-tag">Zdalnie</div>
-              <h3>Konsultacja online</h3>
+            <div class="format-card">
+              <h3>Online</h3>
               <p>
-                Identyczna wartość merytoryczna bez konieczności wizyty. Wygodne rozwiązanie dla
-                osób z całej Polski i kotów silnie lękliwych.
+                Dobre rozwiązanie w całej Polsce i dla kotów, które bardzo boją się gości.
+                Wystarczy stabilny internet i kamera.
               </p>
-              <p class="format-meta">Cała Polska &bull; wystarczy stabilny internet i kamera</p>
             </div>
           </div>
         </div>
       </section>
 
-      <div class="divider divider--cennik" role="presentation">
-        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <rect class="saw__b" width="1200" height="40" />
-          <use class="saw__a" href="#saw-zigzag" />
-        </svg>
-      </div>
+      <div class="divider" style="--c-a: var(--background-alt); --c-b: var(--surface)" aria-hidden="true"></div>
+
+      <!-- PYTANIA -->
+      <section class="section section--light" id="pytania">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">Pytania</p>
+            <h2>Zanim napiszesz</h2>
+          </div>
+
+          <div class="faq">
+            <details class="faq-item">
+              <summary>Czy najpierw iść do weterynarza?</summary>
+              <p>Jeśli zachowanie kota zmieniło się nagle albo kot sika poza kuwetą, zacznij od weterynarza. Za takimi zmianami często stoi ból lub choroba i warto to sprawdzić przed konsultacją. Gdy kot próbuje się wysikać i nie może, jedź do lecznicy od razu.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Czy konsultacja online ma sens?</summary>
+              <p>Tak. Dużo dowiaduję się z rozmowy i z tego, co pokażesz mi przez kamerę. Dla kota, który boi się obcych, to bywa nawet spokojniejsza opcja niż wizyta w domu.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Co, jeśli plan się nie sprawdzi?</summary>
+              <p>Po to jest rozmowa po około miesiącu. Sprawdzamy, co działa, a co nie, i dopasowujemy zalecenia. Jeśli potrzeba więcej czasu, możemy umówić kolejną konsultację.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Czy muszę mieć „poważny” problem?</summary>
+              <p>Nie. Możesz się odezwać też wtedy, gdy planujesz drugiego kota, przeprowadzkę albo po prostu chcesz lepiej rozumieć swojego.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" style="--c-a: var(--surface); --c-b: var(--blue-primary)" aria-hidden="true"></div>
 
       <!-- KONTAKT -->
       <section class="section" id="kontakt">
         <div class="wrap">
-          <div class="contact-box contact-box--clean">
-            <div class="section-head center contact-head">
+          <div class="contact-box">
+            <div class="section-head center">
               <p class="kicker">Kontakt</p>
-              <h2>Gotowi na spokojniejszą relację z kotem?</h2>
-              <p class="lead">
-                Skontaktuj się ze mną, aby umówić termin. Opowiedz krótko o swoim kocie i wyzwaniu,
-                z jakim się mierzycie.
+              <h2>Opowiedz mi o swoim kocie</h2>
+              <p class="section-sub">
+                Napisz w kilku zdaniach, co się dzieje. Odpowiem w ciągu 24&ndash;48 godzin
+                i&nbsp;ustalimy termin.
               </p>
+              <a class="btn btn--primary btn--lg" href="mailto:kontakt@kotkidwa.pl?subject=Konsultacja%20%E2%80%93%20m%C3%B3j%20kot&amp;body=Cze%C5%9B%C4%87%20Natalio%2C%0D%0A%0D%0Aimi%C4%99%20i%20wiek%20kota%3A%20%0D%0Aco%20si%C4%99%20dzieje%20i%20od%20kiedy%3A%20%0D%0Akto%20mieszka%20w%20domu%20%28ludzie%20i%20zwierz%C4%99ta%29%3A%20%0D%0Akonsultacja%20w%20domu%20czy%20online%3A%20%0D%0Apasuj%C4%85ce%20terminy%3A%20%0D%0A">Napisz maila</a>
+              <p class="contact-hint">W mailu czeka gotowa lista pytań do uzupełnienia.</p>
             </div>
             <ul class="contact-links">
               <li class="contact-link">
                 <span class="contact-link__label">E-mail</span>
                 <a href="mailto:kontakt@kotkidwa.pl">kontakt@kotkidwa.pl</a>
-                <span class="contact-link__note">Odpowiadam w ciągu 24&ndash;48 godzin</span>
               </li>
+              <!-- TODO: odkryć po wpisaniu prawdziwego numeru
               <li class="contact-link">
                 <span class="contact-link__label">Telefon</span>
                 <a href="tel:+48600000000">+48 600 000 000</a>
-                <span class="contact-link__note">Pn&ndash;Pt w godzinach 9:00&ndash;18:00</span>
+                <span class="contact-link__note">Pn&ndash;Pt, 9:00&ndash;18:00</span>
               </li>
+              -->
               <li class="contact-link">
                 <span class="contact-link__label">Instagram</span>
-                <a href="https://instagram.com/kotkidwa" rel="noopener" target="_blank"
-                  >@kotkidwa</a
-                >
-                <span class="contact-link__note">Codzienne kocie życie</span>
+                <a href="https://instagram.com/kotkidwa" rel="noopener" target="_blank">@kotkidwa</a>
               </li>
             </ul>
-            <!-- Tu w przyszlosci pojawi sie formularz kontaktowy -->
           </div>
         </div>
       </section>
@@ -536,29 +367,24 @@
       <div class="wrap footer-inner">
         <div class="footer-brand">
           <a class="brand brand--footer" href="#top">
-            <img src="assets/kotkidwa_logo.png" alt="Logo KOTKIDWA" width="36" height="36" />
+            <img src="assets/kotkidwa_logo.png" alt="" width="36" height="36" />
             <span>KOTKIDWA</span>
           </a>
-          <p class="footer-desc">
-            Behawiorystyka kotów &ndash; Natalia (PAZiA). Spokój, szacunek i zrozumienie dla kociej
-            natury.
-          </p>
+          <p class="footer-desc">Natalia, behawiorystka kotów. Poznań i online.</p>
         </div>
         <nav class="footer-nav" aria-label="Nawigacja w stopce">
           <ul>
+            <li><a href="#uslugi">W czym pomagam</a></li>
+            <li><a href="#jak-pracuje">Jak pracuję</a></li>
             <li><a href="#o-mnie">O mnie</a></li>
-            <li><a href="#kocie-muzy">Koty</a></li>
-            <li><a href="#filozofia">Podejście</a></li>
-            <li><a href="#uslugi">Usługi</a></li>
             <li><a href="#cennik">Cennik</a></li>
+            <li><a href="#pytania">Pytania</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </nav>
       </div>
       <div class="wrap">
-        <p class="copyright">
-          &copy; 2026 KOTKIDWA &bull; Natalia (PAZiA). Wszelkie prawa zastrzeżone.
-        </p>
+        <p class="copyright">&copy; 2026 KOTKIDWA</p>
       </div>
     </footer>
   </body>
