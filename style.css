@@ -1,18 +1,27 @@
 /* Bricolage Grotesque, licencja OFL: assets/fonts/OFL.txt */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: 'Bricolage Grotesque';
   font-weight: 200 800;
   font-display: swap;
-  src: url("assets/fonts/bricolage-latin.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+  src: url('assets/fonts/bricolage-latin.woff2') format('woff2');
+  unicode-range:
+    U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309,
+    U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002,
+    U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A,
+    U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: 'Bricolage Grotesque';
   font-weight: 200 800;
   font-display: swap;
-  src: url("assets/fonts/bricolage-latin-ext.woff2") format("woff2");
-  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+  src: url('assets/fonts/bricolage-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133,
+    U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165,
+    U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301,
+    U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6,
+    U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
 }
 
 :root {
@@ -33,7 +42,9 @@
   --orange-red: #ff4c10;
 
   /* Typografia */
-  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -64,7 +75,9 @@
 }
 
 /* Reset i bazy */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -99,7 +112,10 @@ a:hover {
   color: var(--teal);
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   color: var(--darker);
   line-height: 1.25;
   margin: 0 0 0.5em;
@@ -108,11 +124,22 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--fs-3xl); }
-h1, h2 { line-height: 1.1; }
-h2 { font-size: var(--fs-2xl); }
-h3 { font-size: var(--fs-xl); }
-h4 { font-size: var(--fs-lg); }
+h1 {
+  font-size: var(--fs-3xl);
+}
+h1,
+h2 {
+  line-height: 1.1;
+}
+h2 {
+  font-size: var(--fs-2xl);
+}
+h3 {
+  font-size: var(--fs-xl);
+}
+h4 {
+  font-size: var(--fs-lg);
+}
 
 p {
   margin: 0 0 1em;
@@ -170,7 +197,6 @@ p:last-child {
   margin-right: auto;
 }
 
-
 .section-sub {
   font-size: var(--fs-lg);
   color: rgba(44, 34, 46, 0.85);
@@ -211,7 +237,7 @@ p:last-child {
 }
 
 .brand:hover {
-  color: var(--pink-light);
+  color: var(--pink);
 }
 
 .nav {
@@ -230,7 +256,9 @@ p:last-child {
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: var(--fs-sm);
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .nav a:hover,
@@ -251,7 +279,11 @@ p:last-child {
   border-radius: var(--radius-full);
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.1s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   white-space: nowrap;
   line-height: 1.2;
 }
@@ -282,7 +314,7 @@ p:last-child {
 }
 
 .btn--nav:hover {
-  background-color: var(--pink-light);
+  background-color: var(--pink);
   color: var(--blue-primary);
 }
 
@@ -342,7 +374,7 @@ p:last-child {
 }
 
 .divider::before {
-  content: "";
+  content: '';
   display: block;
   height: 100%;
   background-color: var(--c-a);
@@ -403,7 +435,7 @@ p:last-child {
 /* Figury jako punktory: trójkąt, czworokąt, pięciokąt na zmianę */
 .badge-item::before,
 .pricing-features li::before {
-  content: "";
+  content: '';
   flex: none;
   width: 0.95rem;
   height: 0.95rem;
@@ -421,13 +453,25 @@ p:last-child {
   clip-path: var(--fig-pentagon);
 }
 
-.badge-item { --fig-color: var(--blue-primary); }
-.badge-item:nth-child(3n + 2) { --fig-color: var(--teal-dark); }
-.badge-item:nth-child(3n) { --fig-color: var(--darker); }
+.badge-item {
+  --fig-color: var(--blue-primary);
+}
+.badge-item:nth-child(3n + 2) {
+  --fig-color: var(--teal-dark);
+}
+.badge-item:nth-child(3n) {
+  --fig-color: var(--darker);
+}
 
-.pricing-features li:nth-child(3n + 2) { --fig-color: var(--blue-primary); }
-.pricing-features li:nth-child(3n) { --fig-color: var(--pink); }
-.pricing-card--dark li:nth-child(3n + 2) { --fig-color: #ffffff; }
+.pricing-features li:nth-child(3n + 2) {
+  --fig-color: var(--blue-primary);
+}
+.pricing-features li:nth-child(3n) {
+  --fig-color: var(--pink);
+}
+.pricing-card--dark li:nth-child(3n + 2) {
+  --fig-color: #ffffff;
+}
 
 /* ZDJĘCIA Z FIGURAMI W TLE
    Figurę ustawia się w HTML, w atrybucie style: --color --size --x --y --rot (opcjonalnie --round). */
@@ -439,9 +483,15 @@ p:last-child {
   margin-right: auto;
 }
 
-.cutout--hero { max-width: 340px; }
-.cutout--about { max-width: 460px; }
-.cutout--cat { max-width: 420px; }
+.cutout--hero {
+  max-width: 340px;
+}
+.cutout--about {
+  max-width: 460px;
+}
+.cutout--cat {
+  max-width: 420px;
+}
 
 .cutout--cat img {
   filter: drop-shadow(0 6px 14px rgba(21, 16, 23, 0.28));
@@ -560,6 +610,8 @@ p:last-child {
 
 .cert-popover img {
   width: 100%;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
   margin-bottom: 1rem;
 }
 
@@ -610,8 +662,12 @@ p:last-child {
   color: var(--darker);
 }
 
-.service-card--teal { background-color: var(--teal); }
-.service-card--pink { background-color: var(--pink); }
+.service-card--teal {
+  background-color: var(--teal);
+}
+.service-card--pink {
+  background-color: var(--pink);
+}
 
 .service-card--blue {
   background-color: var(--blue-primary);
@@ -659,7 +715,7 @@ p:last-child {
 }
 
 .timeline-step:not(:last-child)::before {
-  content: "";
+  content: '';
   position: absolute;
   left: calc((var(--mark) - var(--line)) / 2);
   top: calc(var(--mark) / 2);
@@ -819,7 +875,7 @@ p:last-child {
 }
 
 .faq-item summary::after {
-  content: "+";
+  content: '+';
   font-size: 1.75rem;
   font-weight: 400;
   line-height: 1;
@@ -827,7 +883,7 @@ p:last-child {
 }
 
 .faq-item[open] summary::after {
-  content: "–";
+  content: '–';
 }
 
 .faq-item summary:hover {
@@ -1112,7 +1168,9 @@ p:last-child {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }

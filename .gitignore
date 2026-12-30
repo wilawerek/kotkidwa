@@ -16,3 +16,6 @@ Thumbs.db
 # Prowadzone buildy
 node_modules/
 dist/
+
+# Oryginały certyfikatów (na stronie są wersje z assets/certificates)
+assets/documents/
