@@ -66,7 +66,7 @@
             <li><a href="#uslugi">W czym pomagam</a></li>
             <li><a href="#jak-pracuje">Jak pracuję</a></li>
             <li><a href="#o-mnie">O mnie</a></li>
-            <li><a href="#opinie">Opinie</a></li>
+            <li hidden><a href="#opinie">Opinie</a></li>
             <li><a href="#cennik">Cennik</a></li>
             <li><a href="#pytania">Pytania</a></li>
           </ul>
@@ -692,13 +692,15 @@
 
       <div
         class="divider"
-        style="--c-a: var(--surface); --c-b: var(--background)"
+        style="--c-a: var(--surface); --c-b: var(--background-alt)"
         aria-hidden="true"
       ></div>
 
       <!-- OPINIE -->
+      <!-- Sekcja ukryta do czasu zebrania zgód. Żeby ją pokazać: usunąć "hidden" z sekcji, szlaczka pod nią
+           i linków w menu i stopce, a w szlaczku nad nią zmienić --c-b na var(--background) -->
       <!-- TODO: przed publikacją wstawić prawdziwe opinie (za zgodą autorów) i potwierdzić zdanie o ich pochodzeniu -->
-      <section class="section" id="opinie">
+      <section class="section" id="opinie" hidden>
         <div class="wrap">
           <div class="section-head">
             <p class="kicker">Opinie</p>
@@ -766,6 +768,7 @@
         class="divider"
         style="--c-a: var(--background); --c-b: var(--background-alt)"
         aria-hidden="true"
+        hidden
       ></div>
 
       <!-- CENNIK -->
@@ -939,7 +942,7 @@
             <li><a href="#uslugi">W czym pomagam</a></li>
             <li><a href="#jak-pracuje">Jak pracuję</a></li>
             <li><a href="#o-mnie">O mnie</a></li>
-            <li><a href="#opinie">Opinie</a></li>
+            <li hidden><a href="#opinie">Opinie</a></li>
             <li><a href="#cennik">Cennik</a></li>
             <li><a href="#pytania">Pytania</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
